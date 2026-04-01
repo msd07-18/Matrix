@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Message for Priyanshi 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            height: 100vh;
+            position: relative;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s;
+        }
+
+        /* Funny Romantic Phase */
+        .intro {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 1000;
+        }
+
+        .intro h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .intro p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+
+        .heart {
+            font-size: 4em;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        /* Horror Phase */
+        .horror {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: none;
+            z-index: 2000;
+        }
+
+        .matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            color: #00ff00;
+            z-index: 3000;
+            display: none;
+        }
+
+        .locked-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            display: none;
+            z-index: 4000;
+            text-align: center;
+        }
+
+        .locked-screen h1 {
+            font-size: 4em;
+            margin-top: 100px;
+        }
+
+        /* Final Proposal */
+        .proposal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff0000, #8b0000);
+            display: none;
+            z-index: 5000;
+            text-align: center;
+            color: white;
+        }
+
+        .proposal h1 {
+            font-size: 3em;
+            margin-top: 100px;
+        }
+
+        .yes-buttons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 6000;
+            display: none;
+        }
+
+        .yes-btn {
+            position: absolute;
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 2em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            pointer-events: all;
+            animation: pop 0.5s;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Rose Petals */
+        .rose-petal {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            pointer-events: none;
+            z-index: 7000;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Hide default cursor */
+        body { cursor: none; }
+
+        /* Block gestures */
+        body {
+            touch-action: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+
+    <!-- Intro Screen -->
+    <div class="intro" id="intro">
+        <h1>Hey Priyanshi! 😻</h1>
+        <p>Someone has a <span class="heart">💖</span> for you!</p>
+        <p>Click anywhere to continue... (meow! 🐱)</p>
+    </div>
+
+    <!-- Horror Screen -->
+    <div class="horror" id="horror">
+        <div class="matrix" id="matrix"></div>
+    </div>
+
+    <!-- Locked Screen -->
+    <div class="locked-screen" id="locked">
+        <h1>YOUR PHONE IS LOCKED</h1>
+        <p>NO ESCAPE... NO EXIT...</p>
+    </div>
+
+    <!-- Proposal Screen -->
+    <div class="proposal" id="proposal">
+        <h1>Will you be CH₅NH₂ (without methyl)?</h1>
+        <p style="font-size: 1.2em; margin-top: 20px;">(That's our chemistry! 🧪💕)</p>
+        <button onclick="showYesButtons()" style="padding: 15px 30px; font-size: 1.5em; background: #ff1493; color: white; border: none; border-radius: 25px; cursor: pointer; margin-top: 30px;">Click to reveal...</button>
+    </div>
+
+    <!-- Yes Buttons -->
+    <div class="yes-buttons" id="yesButtons"></div>
+
+    <script>
+        let clickCount = 0;
+        let phase = 'intro'; // intro -> horror -> locked -> proposal
+        let petalInterval;
+        let matrixInterval;
+        let horrorMusic;
+        let meowSound;
+        let horrorSound;
+
+        // Preload sounds
+        function preloadSounds() {
+            meowSound = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAo');
+            horrorSound = new Audio('data:audio/wav;base64,UklGRl9vAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YaQAAABpYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAo');
+            
+            // Romantic music (simple beep melody)
+            const romanticCtx = new (window.AudioContext || window.webkitAudioContext)();
+            playRomanticMelody();
+        }
+
+        function playRomanticMelody() {
+            const notes = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88];
+            let i = 0;
+            const melody = setInterval(() => {
+                if (phase !== 'intro') {
+                    clearInterval(melody);
+                    return;
+                }
+                const osc = romanticCtx.createOscillator();
+                const gain = romanticCtx.createGain();
+                osc.connect(gain);
+                gain.connect(romanticCtx.destination);
+                osc.frequency.value = notes[i % notes.length];
+                osc.type = 'sine';
+                gain.gain.setValueAtTime(0.1, romanticCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, romanticCtx.currentTime + 0.5);
+                osc.start(romanticCtx.currentTime);
+                osc.stop(romanticCtx.currentTime + 0.5);
+                i++;
+            }, 600);
+        }
+
+        // Cursor movement
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.getElementById('cursor');
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Click handler
+        document.addEventListener('click', handleClick);
+        document.addEventListener('touchstart', handleClick);
+
+        function handleClick(e) {
+            e.preventDefault();
+            playMeow();
+            clickCount++;
+
+            if (phase === 'intro' && clickCount > 7) {
+                startHorror();
+            } else if (phase === 'horror' && clickCount > 15) {
+                startLocked();
+            } else if (phase === 'locked' && clickCount > 20) {
+                startProposal();
+            }
+        }
+
+        function playMeow() {
+            try {
+                meowSound.currentTime = 0;
+                meowSound.play().catch(() => {});
+            } catch(e) {}
+        }
+
+        function startHorror() {
+            phase = 'horror';
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('horror').style.display = 'block';
+            
+            // Matrix rain
+            createMatrixRain();
+            
+            // Horror sound after delay
+            setTimeout(() => {
+                playHorrorSound();
+            }, 2000);
+        }
+
+        function createMatrixRain() {
+            const matrix = document.getElementById('matrix');
+            matrix.style.display = 'block';
+            
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            const fontSize = 14;
+            const columns = Math.floor(window.innerWidth / fontSize);
+            const drops = Array(columns).fill(1);
+
+            matrixInterval = setInterval(() => {
+                for (let i = 0; i < drops.length; i++) {
+                    const text = matrix.children[i]?.textContent || '';
+                    const newChar = chars[Math.floor(Math.random() * chars.length)];
+                    matrix.innerHTML += `<span style="position:absolute;left:${i * fontSize}px;top:${drops[i] * fontSize}px;font-size:${fontSize}px;color:#${Math.random() > 0.5 ? '00ff00' : '008800'}">${newChar}</span>`;
+                    
+                    if (matrix.children.length > 777) {
+                        matrix.removeChild(matrix.firstChild);
+                    }
+                    
+                    if (drops[i] * fontSize > window.innerHeight && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }, 50);
+        }
+
+        function playHorrorSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.frequency.value = 80;
+                osc.type = 'sawtooth';
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 2);
+                osc.start(ctx.currentTime);
+                osc.stop(ctx.currentTime + 2);
+            } catch(e) {}
+        }
+
+        function startLocked() {
+            phase = 'locked';
+            clearInterval(matrixInterval);
+            document.getElementById('horror').style.display = 'none';
+            document.getElementById('matrix').style.display = 'none';
+            document.getElementById('locked').style.display = 'block';
+        }
+
+        function startProposal() {
+            phase = 'proposal';
+            document.getElementById('locked').style.display = 'none';
+            document.getElementById('proposal').style.display = 'block';
+            
+            // Start creepy music
+            setTimeout(() => {
+                playCreepyMusic();
+            }, 1000);
+            
+            // Start rose petals after 3s
+            setTimeout(() => {
+                startRosePetals();
+            }, 3000);
+        }
+
+        function playCreepyMusic() {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc1 = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc1.frequency.value = 55;
+            osc2.frequency.value = 60;
+            osc1.type = 'sine';
+            osc2.type = 'sine';
+            
+            osc1.connect(gain);
+            osc2.connect(gain);
+            gain.connect(ctx.destination);
+            
+            gain.gain.setValueAtTime(0.1, ctx.currentTime);
+            osc1.start(ctx.currentTime);
+            osc2.start(ctx.currentTime);
+        }
+
+        function startRosePetals() {
+            petalInterval = setInterval(() => {
+                for (let i = 0; i < 5; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'rose-petal';
+                    petal.style.left = Math.random() * 100 + '%';
+                    petal.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    petal.style.opacity = Math.random() * 0.5 + 0.5;
+                    document.body.appendChild(petal);
+                    
+                    setTimeout(() => petal.remove(), 5000);
+                }
+            }, 200);
+        }
+
+        function showYesButtons() {
+            document.querySelector('.proposal button').style.display = 'none';
+            const yesContainer = document.getElementById('yesButtons');
+            yesContainer.style.display = 'block';
+            
+            // Create many YES buttons
+            for (let i = 0; i < 50; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'yes-btn';
+                btn.innerHTML = 'YES ❤️';
+                btn.style.left = Math.random() * 80 + '%';
+                btn.style.top = Math.random() * 80 + '%';
+                btn.onclick = () => sendNotification();
+                yesContainer.appendChild(btn);
+                
+                // Animate in
+                setTimeout(() => {
+                    btn.style.animation = 'pop 0.5s forwards';
+                }, i * 50);
+            }
+        }
+
+        function sendNotification() {
+            // Send email notification
+            const emailData = {
+                to: 'prajjwalshukla3800@gmail.com',
+                subject: 'Priyanshi said YES! 💍❤️',
+                body: `Priyanshi clicked YES! Your proposal worked! 🥳
+Time: ${new Date().toLocaleString()}
+Clicks: ${clickCount}
+Love is in the air! 💕`
+            };
+            
+            // Using mailto (will open email client)
+            const mailto = `mailto:${emailData.to}?subject=${encodeURIComponent(emailData.subject)}&body=${encodeURIComponent(emailData.body)}`;
+            window.location.href = mailto;
+            
+            // Also try to send via fetch to a webhook (optional)
+            fetch('https://httpbin.org/post', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(emailData)
+            }).catch(() => {});
+            
+            // Celebration
+            document.body.style.background = 'linear-gradient(45deg, #ff0000, #ff69b4, #ffd700)';
+            alert('🎉 SHE SAID YES! 🎉\n\nPriyanshi is yours forever! 💍❤️');
+        }
+
+        // Prevent going back
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            history.go(1);
+        };
+
+        // Block right click, F12, etc.
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0) || e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) {
+                return false;
+            }
+        };
+
+        // Start
+        preloadSounds();
+    </script>
+</body>
+</html>
